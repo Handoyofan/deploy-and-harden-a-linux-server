@@ -1,0 +1,24 @@
+# Fail2Ban configuration -- install to /etc/fail2ban/jail.local
+#
+# jail.conf is replaced on package upgrade; jail.local overrides it and
+# is preserved. Reload with: sudo systemctl restart fail2ban
+
+[DEFAULT]
+# Ban a matching address for 1 hour
+bantime  = 1h
+# Count failures inside a rolling 10 minute window
+findtime = 10m
+# Ban after 5 failures within findtime
+maxretry = 5
+# Apply bans through UFW so all rules live in one place
+banaction = ufw
+# Never ban the loopback interface
+ignoreip = 127.0.0.1/8 ::1
+
+[sshd]
+enabled  = true
+port     = ssh
+# Ubuntu 24.04 logs sshd to the journal, not to a file
+backend  = systemd
+maxretry = 3
+bantime  = 2h

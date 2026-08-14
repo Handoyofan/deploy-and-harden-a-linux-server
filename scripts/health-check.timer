@@ -1,0 +1,14 @@
+[Unit]
+Description=Run System Health Check every 10 minutes
+
+[Timer]
+# First run 1 minute after boot
+OnBootSec=1min
+# Then every 10 minutes after each completed run
+OnUnitActiveSec=10min
+Unit=health-check.service
+# Catch up on runs missed while the machine was off
+Persistent=true
+
+[Install]
+WantedBy=timers.target
